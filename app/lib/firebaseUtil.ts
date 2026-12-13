@@ -1,5 +1,4 @@
-import { credential } from 'firebase-admin'
-import { initializeApp, getApps, App } from 'firebase-admin/app'
+import { initializeApp, getApps, cert, App } from 'firebase-admin/app'
 import { getFirestore, Firestore } from 'firebase-admin/firestore'
 import keys from 'config/keys'
 
@@ -11,7 +10,7 @@ if (apps.length > 0) {
 } else if (keys.FIREBASE_SERVICE_ACCOUNT_KEY) {
   app = initializeApp(
     {
-      credential: credential.cert(keys.FIREBASE_SERVICE_ACCOUNT_KEY as any)
+      credential: cert(keys.FIREBASE_SERVICE_ACCOUNT_KEY as any)
     },
     keys.FIREBASE_SERVICE_ACCOUNT_KEY.project_id
   )

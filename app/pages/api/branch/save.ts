@@ -45,9 +45,9 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
             modifiedDate: new Date()
           }
         },
-        { returnOriginal: false } as FindOneAndUpdateOptions
+        { returnDocument: 'after' } as FindOneAndUpdateOptions
       )
-      res.send(result.value)
+      res.send(result)
     } else {
       const obj = {
         name,
