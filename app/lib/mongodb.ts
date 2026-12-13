@@ -15,9 +15,7 @@ if (!keys.DB_NAME) {
 }
 
 const options = {
-  appName: keys.NODE_ENV,
-  useNewUrlParser: true,
-  useUnifiedTopology: true
+  appName: keys.NODE_ENV
 } as MongoClientOptions
 
 if (process.env.NODE_ENV === 'development') {
@@ -46,8 +44,7 @@ export default clientPromise
 
 //   const options = {
 //     appName: keys.NODE_ENV,
-//     useNewUrlParser: true,
-//     useUnifiedTopology: true,
+//     appName: keys.NODE_ENV,
 //   } as MongoClientOptions;
 
 //   const client = await MongoClient.connect(keys.MONGO_URI, options);
