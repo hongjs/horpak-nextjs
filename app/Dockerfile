@@ -31,6 +31,14 @@ ENV NODE_ENV=production \
     PORT=3000 \
     HOSTNAME=0.0.0.0
 
+# The app starts with `node server.js`, so the package managers bundled with the
+# base image are dead weight that only adds CVEs (npm vendors its own tar, glob,
+# minimatch...). apk upgrade picks up Alpine fixes the base has not shipped yet.
+RUN apk upgrade --no-cache \
+  && rm -rf /usr/local/lib/node_modules /opt/yarn-* \
+       /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+       /usr/local/bin/yarn /usr/local/bin/yarnpkg
+
 # 1001:1001 matches the runAsUser/runAsGroup that charts/web applies in the
 # gitops repo; a mismatch there fails the pod, not the build.
 RUN addgroup -g 1001 -S nodejs && adduser -u 1001 -S nextjs -G nodejs
